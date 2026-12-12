@@ -55,7 +55,7 @@ Claude Cage 在一个小型的 Debian 13 环境里运行官方 Claude Code 和 C
 
 ## 你可以用它做什么
 
-- **在本机终端使用 Claude Code（v0.2.2 功能）。** `cage login` 打开 Cage 浏览器，供你登录 Claude 账号。在项目目录输入 `cage claude` 即可共享当前文件夹并用默认账号打开会话，支持 Claude Code 原生参数和管道。要只在这次调用使用名为 `sarah` 的账号，输入 `cage sarah`。单独输入 `cage` 可查看帮助。`cage start` 可提前在后台启动 Cage 服务和本机虚拟机，等环境就绪后返回。`cage up` 打开或唤回桌面工作台。用 `cage update` 可直接在终端升级 Cage。v0.2.2 的 npm 包发布后，也可用 `npm install -g claude-cage` 安装。 [终端命令与示例](docs/guide/workbench.md#在本机终端使用-claude-code)
+- **在本机终端使用 Claude Code（v0.2.2 功能）。** `cage login` 打开 Cage 浏览器，供你登录 Claude 账号。在项目目录输入 `cage claude` 即可共享当前文件夹并用默认账号打开会话，支持 Claude Code 原生参数和管道。要只在这次调用使用名为 `sarah` 的账号，输入 `cage sarah`。单独输入 `cage` 可查看帮助。`cage start` 可提前在后台启动 Cage 服务和本机虚拟机，等环境就绪后返回。`cage up` 打开或唤回桌面工作台。用 `cage update` 可直接在终端升级 Cage。v0.2.2 的 npm 包发布后，也可用 `npm install -g claude-cage` 安装。 [终端命令与示例](docs/guide/workbench.md#использование-claude-code-из-локального-терминала)
 - **在一个窗口里完成工作。** 用终端运行 Claude Code，用编辑器查看改动，用 Cage 浏览器预览服务和完成登录。
 - **通过插件市场解锁全部能力。** 内置开放的[插件市场（cage-plugins）](https://github.com/Lee-xeo/cage-plugins)，插件 = MCP + 扩展：既能让环境里的 Claude 通过标准 MCP 安全、受控地使用本机能力（如桌面键鼠控制、Office 文档、Blender、命令行工具等），也能通过沙箱页面定制 Cage 工作台。主机插件默认受权限声明与弹窗确认保护。 [插件与插件市场](docs/guide/plugins.md) · [开发规范](docs/plugins.md)
 - **三个平台，同一个轻量化环境。** macOS、Windows 和 Linux 上的 Cage 都运行同一个轻量化 Debian 13 环境，无需维护复杂的多系统客机，工具与操作方式一致。 [Debian 环境](docs/guide/guest-systems.md)
@@ -77,7 +77,7 @@ Claude Cage 在一个小型的 Debian 13 环境里运行官方 Claude Code 和 C
 帮我拉取 https://github.com/Lee-xeo/Claude-Cage 的最新源码，打包安装，将我导出的上游节点配置 [文件路径] 导入 Cage。如果使用代理链，请依次配置中转节点和出口节点。验证公网出口 IP 为 [预期 IP]。全过程你盯着，有问题直接修复，且有必要的话顺手给项目提交 issue 帮助他们优化兼容性。
 ```
 
-Clash/Mihomo 或 sing-box 在本机监听的地址（如 `127.0.0.1:7890`）不能用作上游节点。 [迁移已有代理链](docs/guide/network.md#把原客户端的代理链迁到-cage)
+Clash/Mihomo 或 sing-box 在本机监听的地址（如 `127.0.0.1:7890`）不能用作上游节点。 [迁移已有代理链](docs/guide/network.md#перенос-цепочки-прокси-из-старого-клиента-в-cage)
 
 你唯一需要的，是一个靠谱的代理节点，本项目不做任何代理推广，可以自行搜索黑色错误网站解决。
 
@@ -86,12 +86,12 @@ Clash/Mihomo 或 sing-box 在本机监听的地址（如 `127.0.0.1:7890`）不�
 Cage 支持 macOS、Windows 和 Linux：macOS 14+ 的 Apple Silicon Mac 与 Intel Mac、Windows 10 22H2 / 11 x64，以及 Debian 12 / Ubuntu 22.04 / 24.04 x86_64。Ubuntu 24.04 ARM64 可按 Linux 指南从源码构建桌面包。Windows ARM64 暂不支持。 [macOS](docs/getting-started.md) · [Windows](docs/windows.md) · [Linux](docs/linux.md)。
 
 1. 打开[项目主页](https://claude-cage.com/#download)，点击“下载应用”并选择平台。
-2. macOS：打开安装包，将 **Cage** 拖入 **Applications（应用程序）**，再从“应用程序”启动。Windows：[安装说明](docs/windows.md#安装并开始工作) · Linux：[安装说明](docs/linux.md#安装并开始工作)。
+2. macOS：打开安装包，将 **Cage** 拖入 **Applications（应用程序）**，再从“应用程序”启动。Windows：[安装说明](docs/windows.md#установка-и-первый-запуск) · Linux：[安装说明](docs/linux.md#установка-и-первый-запуск)。
 3. 按应用内引导配置自己的代理，启动环境后打开项目。
 
 安装包随附工作台和代理核心，无需先安装 Go、Node.js、Docker 或 Clash。首次创建环境时选择存储位置，Cage 会下载 Debian 13 镜像和开发工具。Cage 不提供代理服务或 Claude 账户。
 
-Windows 安装向导和 Cage 首次打开时按主机的显示语言预选界面语言，第一屏可以改选。支持的语言见上方列表，之后也可在「设置 → 通用 → 界面语言」切换。 [界面语言说明](docs/guide/settings.md#界面语言)
+Windows 安装向导和 Cage 首次打开时按主机的显示语言预选界面语言，第一屏可以改选。支持的语言见上方列表，之后也可在「设置 → 通用 → 界面语言」切换。 [界面语言说明](docs/guide/settings.md#язык-интерфейса)
 
 源码与安装包公开，版本说明和校验文件见 [GitHub Releases](https://github.com/Lee-xeo/Claude-Cage/releases)。从源码构建工作台需安装 `uv`，平台工具详见[构建说明](.github/CONTRIBUTING.md#工作台构建)。环境的要求、镜像来源与数据保留方式见[Debian 环境](docs/guide/guest-systems.md)。Intel Mac 的构建与验证见 [Intel Mac 说明](docs/intel-macos-development.md)。
 
@@ -120,7 +120,7 @@ macOS 和已签名 Windows 版本支持通过所选代理更新；Windows 未签
 - 默认公网出站支持 IPv4 TCP，DNS 通过同一代理；公网 UDP、IPv6、ICMP 及主机和局域网直连受限。主动启用 Tailscale 后，可按私网权限连接设备。
 - 网络检查展示当前配置和采样证据，无法保证账户不会受到平台限制，也不能代替完整的虚拟化安全审计。
 
-详细机制见[网络与数据边界](docs/getting-started.md#网络与数据边界)。
+详细机制见[网络与数据边界](docs/README.md#безопасность-и-ограничения)。
 
 ## 文档与贡献
 
